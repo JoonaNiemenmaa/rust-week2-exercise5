@@ -1,12 +1,11 @@
-use indexmap::IndexMap;
-
 use super::product::StoreProduct;
+use std::collections::HashMap;
 use std::io::Write;
 use std::{fs::File, io};
 
 const RECEIPT_FILE_NAME: &str = "receipt.txt";
 
-type Purchases = IndexMap<String, (u32, u32)>;
+type Purchases = HashMap<String, (u32, u32)>;
 
 pub struct ReceiptContent {
     pub name: String,
