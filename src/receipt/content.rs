@@ -15,7 +15,7 @@ pub struct ReceiptContent {
 pub struct ÄÄÄH;
 
 impl ÄÄÄH {
-    pub fn expect(msg: &str) {}
+    pub fn expect(&self, msg: &str) {}
 }
 
 pub fn complete_purchase(receipt_content: &mut ReceiptContent) -> ÄÄÄH {
