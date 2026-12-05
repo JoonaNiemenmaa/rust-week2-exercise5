@@ -12,6 +12,10 @@ pub struct ReceiptContent {
     pub products: Vec<StoreProduct>,
 }
 
+pub fn complete_purchase(receipt_content: ReceiptContent) {
+    receipt_content.complete_purchase();
+}
+
 impl ReceiptContent {
     pub fn new(name: &str) -> ReceiptContent {
         ReceiptContent {
