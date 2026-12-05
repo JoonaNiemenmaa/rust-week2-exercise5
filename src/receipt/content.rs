@@ -83,7 +83,7 @@ impl ReceiptContent {
         for purchase in purchases.iter() {
             writeln!(
                 &mut file,
-                "{} ({}) - {}",
+                "{} ({}) - {}€",
                 purchase.0, purchase.1.0, purchase.1.1
             )
             .expect("Error writing to file");
@@ -91,7 +91,7 @@ impl ReceiptContent {
         }
 
         writeln!(&mut file, "------------------------------").expect("Error writing to file");
-        writeln!(&mut file, "Final price: {final_price}").expect("Error writing to file");
+        writeln!(&mut file, "Final price: {final_price}€").expect("Error writing to file");
         writeln!(&mut file, "------------------------------").expect("Error writing to file");
 
         println!("Thank you for your purchase!");
