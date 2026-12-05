@@ -31,7 +31,7 @@ fn main() {
                 receipt_content.products.pop();
             }
             3 => {
-                receipt_content.purchase();
+                receipt_content.complete_purchase();
                 break;
             }
             4 => {

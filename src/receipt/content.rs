@@ -46,7 +46,7 @@ impl ReceiptContent {
         }
     }
 
-    pub fn purchase(self) {
+    pub fn complete_purchase(self) {
         let mut purchases = Purchases::new();
 
         for purchase in self.products {
