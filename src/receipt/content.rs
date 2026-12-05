@@ -8,18 +8,22 @@ const RECEIPT_FILE_NAME: &str = "receipt.txt";
 type Purchases = HashMap<String, (i32, i32)>;
 
 pub struct ReceiptContent {
-    pub name: String,
+    pub store: String,
     pub products: Vec<StoreProduct>,
 }
 
-pub fn complete_purchase(receipt_content: ReceiptContent) {
-    receipt_content.complete_purchase();
+pub fn complete_purchase(receipt_content: &mut ReceiptContent) {
+    ReceiptContent {
+        store: receipt_content.store.clone(),
+        products: receipt_content.products.clone(),
+    }
+    .complete_purchase();
 }
 
 impl ReceiptContent {
     pub fn new(name: &str) -> ReceiptContent {
         ReceiptContent {
-            name: String::from(name),
+            store: String::from(name),
             products: vec![],
         }
     }
@@ -64,7 +68,7 @@ impl ReceiptContent {
 
         let mut file = File::create(RECEIPT_FILE_NAME).expect("Error opening file");
 
-        writeln!(&mut file, "{}", self.name).expect("Error writing to file");
+        writeln!(&mut file, "{}", self.store).expect("Error writing to file");
         writeln!(&mut file, "------------------------------").expect("Error writing to file");
 
         let mut final_price: i32 = 0;
