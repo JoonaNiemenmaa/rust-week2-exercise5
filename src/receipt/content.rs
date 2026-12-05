@@ -12,12 +12,19 @@ pub struct ReceiptContent {
     pub products: Vec<StoreProduct>,
 }
 
-pub fn complete_purchase(receipt_content: &mut ReceiptContent) {
+pub struct ÄÄÄH;
+
+impl ÄÄÄH {
+    pub fn expect(msg: &str) {}
+}
+
+pub fn complete_purchase(receipt_content: &mut ReceiptContent) -> ÄÄÄH {
     ReceiptContent {
         store: receipt_content.store.clone(),
         products: receipt_content.products.clone(),
     }
     .complete_purchase();
+    return ÄÄÄH;
 }
 
 impl ReceiptContent {
