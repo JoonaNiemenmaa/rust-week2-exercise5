@@ -1,8 +1,5 @@
 Imaginary Town General Store
 ------------------------------
-Zbox 720 (1) - 600
-GPU - AND Random RT6600 (1) - 200
-potato (1) - 1
 ------------------------------
-Final price: 801
+Final price: 0
 ------------------------------

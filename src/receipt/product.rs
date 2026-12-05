@@ -23,7 +23,7 @@ pub fn create_products() -> Vec<StoreProduct> {
             price: 200,
         },
         StoreProduct {
-            name: String::from("potato"),
+            name: String::from("Potato"),
             price: 1,
         },
     ]

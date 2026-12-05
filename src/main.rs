@@ -42,5 +42,4 @@ fn main() {
             _ => println!("Unknown choice."),
         }
     }
-    println!("Ending program.");
 }
