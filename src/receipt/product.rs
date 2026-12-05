@@ -12,6 +12,12 @@ impl Clone for StoreProduct {
     }
 }
 
+impl PartialEq for StoreProduct {
+    fn eq(&self, other: &Self) -> bool {
+        self.name == other.name && self.price == other.price
+    }
+}
+
 pub fn create_products() -> Vec<StoreProduct> {
     vec![
         StoreProduct {
