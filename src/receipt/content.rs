@@ -5,7 +5,7 @@ use std::{fs::File, io};
 
 const RECEIPT_FILE_NAME: &str = "receipt.txt";
 
-type Purchases = HashMap<String, (u32, u32)>;
+type Purchases = HashMap<String, (i32, i32)>;
 
 pub struct ReceiptContent {
     pub name: String,
@@ -67,7 +67,7 @@ impl ReceiptContent {
         writeln!(&mut file, "{}", self.name).expect("Error writing to file");
         writeln!(&mut file, "------------------------------").expect("Error writing to file");
 
-        let mut final_price: u32 = 0;
+        let mut final_price: i32 = 0;
 
         for purchase in purchases.iter() {
             writeln!(

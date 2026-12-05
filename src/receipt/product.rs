@@ -1,6 +1,6 @@
 pub struct StoreProduct {
     pub name: String,
-    pub price: u32,
+    pub price: i32,
 }
 
 impl Clone for StoreProduct {
