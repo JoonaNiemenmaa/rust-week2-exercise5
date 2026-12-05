@@ -1,0 +1,83 @@
+use indexmap::IndexMap;
+
+use super::product::StoreProduct;
+use std::io::Write;
+use std::{fs::File, io};
+
+const RECEIPT_FILE_NAME: &str = "receipt.txt";
+
+type Purchases = IndexMap<String, (u32, u32)>;
+
+pub struct ReceiptContent {
+    pub name: String,
+    pub products: Vec<StoreProduct>,
+}
+
+impl ReceiptContent {
+    pub fn new(name: &str) -> ReceiptContent {
+        ReceiptContent {
+            name: String::from(name),
+            products: vec![],
+        }
+    }
+
+    pub fn add_to_cart(&mut self, store_products: &Vec<StoreProduct>) {
+        println!("Which product would you like to add?");
+        for (i, product) in store_products.iter().enumerate() {
+            println!("{}) {} | Price - {}", i + 1, product.name, product.price);
+        }
+
+        let mut buf = String::new();
+        io::stdin()
+            .read_line(&mut buf)
+            .expect("Error reading stdin.");
+
+        let choice: usize = match buf.trim().parse::<usize>() {
+            Ok(choice) => choice,
+            Err(_) => {
+                println!("Parsing failed. Was the input a positive number?");
+                return;
+            }
+        };
+
+        if choice > 0 && choice <= store_products.len() {
+            self.products.push(store_products[choice - 1].clone());
+        } else {
+            println!("Unknown choice.");
+        }
+    }
+
+    pub fn purchase(self) {
+        let mut purchases = Purchases::new();
+
+        for purchase in self.products {
+            match purchases.get(&purchase.name) {
+                Some(price) => {
+                    purchases.insert(purchase.name, (price.0 + 1, price.1 + purchase.price))
+                }
+                None => purchases.insert(purchase.name, (1, purchase.price)),
+            };
+        }
+
+        let mut file = File::create(RECEIPT_FILE_NAME).expect("Error opening file");
+
+        writeln!(&mut file, "{}", self.name).expect("Error writing to file");
+        writeln!(&mut file, "------------------------------").expect("Error writing to file");
+
+        let mut final_price: u32 = 0;
+
+        for purchase in purchases.iter() {
+            writeln!(
+                &mut file,
+                "{} ({}) - {}",
+                purchase.0, purchase.1.0, purchase.1.1
+            )
+            .expect("Error writing to file");
+            final_price += purchase.1.1;
+        }
+
+        writeln!(&mut file, "------------------------------").expect("Error writing to file");
+        writeln!(&mut file, "Final price: {final_price}").expect("Error writing to file");
+        writeln!(&mut file, "------------------------------").expect("Error writing to file");
+    }
+}
